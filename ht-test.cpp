@@ -9,13 +9,14 @@
 using namespace std;
 int main()
 {
-    DoubleHashProber<std::string, MyStringHash > dh;
+    /*Debug*/DoubleHashProber<std::string, MyStringHash > dh;
+    /*Debug*///LinearProber<std::string> lh;
     HashTable<
         std::string, 
         int, 
-        DoubleHashProber<std::string, MyStringHash >, 
+        /*Debug*//*LinearProber<std::string>*/DoubleHashProber<std::string, MyStringHash >, 
         std::hash<std::string>, 
-        std::equal_to<std::string> > ht(0.7, dh);
+        /*Debug*/std::equal_to<std::string> > ht(0.7, /*lh*/dh);
 
     // This is just arbitrary code. Change it to test whatever you like about your 
     // hash table implementation.
@@ -44,5 +45,24 @@ int main()
     }
     ht.insert({"hi7",17});
     cout << "size: " << ht.size() << endl;
+
+    // Additional:
+    ht.reportAll(cout);
+    ht.insert({"hi_test",6});
+    ht.remove("hi6");
+    cout << "Inserted {\"hi_test\",6} and removed \"hi6\"" << endl;
+    ht.reportAll(cout);
+    if( ht.find("hi_test") != nullptr ){
+        cout << "Found hi_test" << endl;
+    }
+    else {
+        cout << "Did not find hi_test" << endl;
+    }
+    // Additional 2:
+    if (ht.find("hi7") != nullptr) cout << "ht.find(\"hi7\")->second returns: " << ht.find("hi7")->second << endl;
+    if (ht.find("hi9") == nullptr) cout << "ht.find(\"hi9\") returns: nullptr" << endl;
+    if (ht.find("hi6") == nullptr) cout << "ht.find(\"hi6\") returns: nullptr" << endl;
+    cout << "size: " << ht.size() << endl;
+
     return 0;
 }
